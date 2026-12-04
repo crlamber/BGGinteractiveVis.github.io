@@ -371,11 +371,11 @@ const textSVG = d3.select("#body") //SVG for information on the selected boardga
   .style("font-size", tfString)   
   .text(`Estimated Playtime: ${ptText}`)
 
- textSVG.append("text")//estimated playtime
+ textSVG.append("text")//estimated complexity rating
   .attr("x", tm.right)
   .attr("y", tm.top+5*tf)           
   .style("font-size", tfString)   
-  .text(`Complexity Rating: ${selected.complexity}`)
+  .text(`Complexity Rating: ${selected.complexity}/5`)
 
 
 Srank=""//3 gorgillion if-statements to show rankings within subcategories
