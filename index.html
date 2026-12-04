@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Boardgame Popularities</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; color: #222; }
+    .charts { display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start; }
+
+    .dot.hovered { fill: #5b6b7a; }
+    .dot.selected { fill: #d95f02; }
+    .tooltip {
+      position: absolute; pointer-events: none; opacity: 0;
+      background: white; border: 1px solid #ccc; border-radius: 4px;
+      padding: 6px 8px; font-size: 13px; box-shadow: 0 2px 6px rgba(0,0,0,.15);
+    }
+    #line-title { font-weight: 600; margin: 0 0 4px; }
+  </style>
+</head>
+<body>
+  <h1 style="font-size: 25px;">What Are The Most Beloved Boardgames? (top 2000 of BGG from 2024)</h1>
+  <label>Boardgame Filter:
+    <select id="measure">
+      <option value="numR">All Boardgames</option>
+      <option value="rank_S">Strategy Boardgames</option>
+      <option value="rank_Th">Thematic Boardgames</option>
+      <option value="rank_F">Family Boardgames</option>
+      <option value="rank_W">War Boardgames</option>
+      <option value="rank_C">Customizable Boardgames</option>
+      <option value="rank_A">Abstract Boardgames</option>
+      <option value="rank_P">Party Boardgames</option>
+      <option value="rank_Ch">Children Boardgames</option>
+    </select>
+    <label>Minimum Rating:
+      <select id="zoomY">
+      <option value=0>0</option>
+      <option value=6>6</option>
+      <option value=7>7</option>
+      <option value=8>8</option>
+      <option value=9>9</option>
+      </select>
+  <label for="xMax"><br>Maximum number of ratings on X-axis:</label>
+  <output id="currentXMax">140000</output><br>
+  <div class="slidecontainer">
+  <input type="range" min="800" max="140000" value="140000" class="slider" id="xMaximum" 
+  oninput="document.getElementById('currentXMax').value = this.value">
+    
+  
+</div>
+  </label>
+  <div class="charts">
+    <div id="scatter"></div>
+    <div>
+      <p id="hist-title">Click a boardgame for more information!</p>
+      <div id="hist"></div>
+    </div>
+    <div id="body"> </div>
+  </div>
+  <div class="tooltip" id="tooltip"></div>
+      <p style="font-size: 12px;">Boardgames like Catan, Carcassone and Pandemic are the most popular by number of ratings,
+      but boardgames with the highest average ratings are lesser known games with low numbers of ratings. Boardgame Geek overall
+      rankings are decided using a "Geek Rating" which is a bayesian average that utilizes dummy rating values pull low-vote games
+      closer toward the baseline (around 5.5). In this, the Geek Rating, takes into account both the average rating and number of 
+      ratings to rank the boardgames. 
+     </p>
+    <p style="font-size: 12px;">NOTE: The data set used for this graphic only used the top 2000 boardgames according to BGG's Geek ratings
+      (so popular games like Monopoly or Risk don't appear due to their low ratings). Also, the number of dummy votes for the bayesian average
+       that determines Geek Ratings is hidden to prevent manipulation of rankings.
+     </p>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="BGG.js"></script>
+</body>
+</html>
