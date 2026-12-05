@@ -248,7 +248,7 @@ const textSVG = d3.select("#body") //SVG for information on the selected boardga
         .attr("r", 3)
 
         // Color the top ten BGG boardgames
-        .attr("fill", d => d.rank <= 10 ? "#004D40" : "#9aa5b1")
+        .attr("fill", d => d.rank <= 10 ? "#004D40" : "#1E88E5")
 
 
         // Add a border around each circle.
