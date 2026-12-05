@@ -107,7 +107,7 @@ legend.append("circle")//circle for legend
   .attr("cx", - 30)
   .attr("cy", -15)
   .attr("r", 5)
-  .attr("fill", "#085801");
+  .attr("fill", "#004D40");
 
 legend.append("text")//text for legend
   .attr("x", -25)
@@ -248,7 +248,7 @@ const textSVG = d3.select("#body") //SVG for information on the selected boardga
         .attr("r", 3)
 
         // Color the top ten BGG boardgames
-        .attr("fill", d => d.rank <= 10 ? "#085801" : "#9aa5b1")
+        .attr("fill", d => d.rank <= 10 ? "#004D40" : "#9aa5b1")
 
 
         // Add a border around each circle.
@@ -333,7 +333,7 @@ const textSVG = d3.select("#body") //SVG for information on the selected boardga
   .attr("width", lx.bandwidth())
   .attr("y", d => ly(d.count))
   .attr("height", d => lh - lm.bottom - ly(d.count))
-  .attr("fill", "#d95f02");
+  .attr("fill", "#FFC107");
 
 
  textSVG.selectAll("*").remove()//clear the textSVG before adding new text
